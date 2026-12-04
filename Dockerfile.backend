@@ -3,4 +3,4 @@ WORKDIR /app
 COPY src/backend/requirements.txt .
 RUN pip install -r requirements.txt
 COPY src/backend/ .
-CMD ["python", "app.py"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]
